@@ -9,6 +9,8 @@ app_port: 7860
 
 # Clearpath — Resume-to-Job Gap Analyzer
 
+**Live app:** [clearpath-resume-gap-analyzer.netlify.app](https://clearpath-resume-gap-analyzer.netlify.app)
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/UI-React-61DAFB?logo=react&logoColor=222)
