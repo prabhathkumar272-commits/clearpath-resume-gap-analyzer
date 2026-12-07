@@ -1,9 +1,20 @@
+---
+title: Clearpath Resume Gap Analyzer API
+emoji: 🧭
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # Clearpath — Resume-to-Job Gap Analyzer
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/UI-React-61DAFB?logo=react&logoColor=222)
 ![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?logo=render&logoColor=white)
+
+![Hugging Face Spaces](https://img.shields.io/badge/Deploy-Hugging%20Face%20Spaces-FFD21E?logo=huggingface&logoColor=black)
 
 Clearpath compares a resume with a target job description, explains recognized skill matches with evidence, prioritizes gaps, and suggests practical learning steps.
 
@@ -128,6 +139,30 @@ The repository includes [`render.yaml`](render.yaml), which defines both service
 7. Open `https://your-clearpath-api.onrender.com/api/health`. It should return `{"status":"ok","service":"clearpath-analysis"}`.
 8. Open the static-site URL, choose **Try a sample**, and select **See my match**. A successful result verifies browser-to-API CORS and multipart upload connectivity.
 9. If you later add a custom frontend domain, append it to `FRONTEND_ORIGINS` on the API service, save, and redeploy the API. If you change the API URL, update `VITE_API_BASE_URL` on the static site and redeploy the static site because Vite embeds it during the build.
+
+## Deploy the API to Hugging Face Spaces
+
+The repository root contains a Dockerfile and Space metadata configured for the API on port `7860`. Create a **Docker Space** and deploy the backend files from this repository. Keep semantic matching disabled on the free CPU tier.
+
+1. Create a new Space at [huggingface.co/new-space](https://huggingface.co/new-space), choose **Docker**, and choose the free CPU hardware option if offered.
+2. Clone the Space's Git repository locally. Copy the project `Dockerfile`, `requirements.txt`, and `api/` folder into the Space repository root. Do not copy `.env` files or personal resume samples.
+3. In the Space repository, create or update `README.md` with this metadata at the very top:
+
+   ```yaml
+   ---
+   title: Clearpath Resume Gap Analyzer API
+   sdk: docker
+   app_port: 7860
+   ---
+   ```
+
+4. Commit and push the files to the Space. Wait until the Space status shows **Running**.
+5. Check `https://YOUR-SPACE-NAME.hf.space/api/health`; it should return `{"status":"ok","service":"clearpath-analysis"}`.
+6. In the Space settings, add `FRONTEND_ORIGINS` as a variable with your exact Vercel origin, such as `https://your-project.vercel.app` (no trailing path). Restart the Space after changing it.
+7. Set the Vercel environment variable `VITE_API_BASE_URL` to the Space origin, such as `https://YOUR-SPACE-NAME.hf.space` (do not append `/api`), then redeploy Vercel.
+8. Test the frontend using the sample workflow and a non-sensitive PDF or DOCX. The API does not persist uploaded files, but Spaces are public by default; never push resume files, secrets, or private data to the Space repository.
+
+The checked-in root README is configured as a Docker Space README. If you create a dedicated Space repository, copy only the Space metadata and necessary backend files into it. Free hardware availability and limits can change, so confirm the current Space hardware options in Hugging Face before selecting one.
 
 The Blueprint uses Render's `PORT` environment variable through its API start command and checks `/api/health` after deployment. The production configuration keeps optional semantic matching disabled because its model increases memory use and downloads on first use.
 
